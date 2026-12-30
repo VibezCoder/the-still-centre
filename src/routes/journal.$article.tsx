@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { journalArticles } from "@/lib/site-data";
 export const Route=createFileRoute("/journal/$article")({head:({params})=>{const a=journalArticles.find(x=>x.slug===params.article);return{meta:[{title:`${a?.title ?? "Journal"} | Ayra Boutique Hotel`}]};},component:Article});
-function Article(){const a=journalArticles.find(x=>x.slug==(Route.useParams() as any).article) ?? journalArticles[0];return <main><article className="article"><p>{a.date}</p><h1>{a.title}</h1><img src={a.image} alt=""/> {a.paragraphs.map(p=><p key={p}>{p}</p>)}</article></main>}
+function Article(){const a=journalArticles.find(x=>x.slug==(Route.useParams() as any).article) ?? journalArticles[0];return <main><article className="article"><p>{a.date}</p><h1>{a.title}</h1><img src={a.image} alt="" loading="lazy" decoding="async"/> {a.paragraphs.map(p=><p key={p}>{p}</p>)}</article></main>}
