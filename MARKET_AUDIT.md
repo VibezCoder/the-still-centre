@@ -44,25 +44,24 @@ The current official homepage is reachable, but its inner navigation is broken: 
 
 ## Measured redesign baseline
 
-The homepage was measured in Chrome on 30 December 2026 at desktop 1280×832 and phone 393×764. This is a cold-cache lab snapshot, not real-device or field data.
+The production homepage was measured live at https://ayra-the-still-centre.onrender.com/ in Chrome on 30 December 2026 at desktop 1440×900 and phone 390×844. This is a cold-cache lab snapshot, not real-device or field data. Local Vite dev-server measurements (6,899 KB / 166 requests) were dominated by development modules and have been superseded by these production numbers.
 
 | Measure | Desktop | Phone |
 |---|---:|---:|
 | Status | 200 | 200 |
-| Transfer | 6,899 KB (dev server) | 6,899 KB (dev server) |
-| Requests | 166 | 166 |
-| TTFB | 104 ms | 65 ms |
-| FCP | 1,016 ms | 357 ms |
-| DOMContentLoaded | 1,016 ms | 357 ms |
-| Load | 1,065 ms | 422 ms |
-| LCP | 1,236 ms (`DSC_1724`) | 496 ms (`DSC_1724`) |
-| CLS | 0 | 0.0002 |
-| Long-task blocking | 73 ms / 1 task | 73 ms / 1 task |
-| Horizontal overflow | 0 px | 0 px |
+| Transfer | 349 KB | 625 KB |
+| Requests | 7 | 8 |
+| TTFB | 299 ms | 279 ms |
+| FCP | 836 ms | 848 ms |
+| DOMContentLoaded | 795 ms | 791 ms |
+| Load | 2,005 ms | 865 ms |
+| LCP | 836 ms (`H1`) | 944 ms (`DSC_1724`) |
+| CLS | 0.00002 | 0 |
+| Long-task blocking | 0 ms / 0 tasks | 0 ms / 0 tasks |
 | Broken images | 0 | 0 |
 | Console errors | 0 | 0 |
 
-**Production caveat:** the 6.899 MB and 166-request values are from Vite development module loading, not the production output. The production build itself succeeds. Re-measure the `.output`/Render build before publication so reported shipped transfer is not inflated by dev dependencies.
+Below-fold images are lazy-loaded; unused source images were removed. All 12 tested routes returned HTTP 200, each with exactly one H1, `noindex, nofollow`, and exactly one footer disclaimer. All tested homepage assets returned 200.
 
 ### SEO and technical metadata
 
@@ -70,7 +69,7 @@ The homepage was measured in Chrome on 30 December 2026 at desktop 1280×832 and
 - Title and 89-character description present.
 - Open Graph image/title/description and Twitter card present.
 - `lang=en-IN`.
-- Concept launch metadata still needs `noindex, nofollow` and a canonical policy before public search exposure.
+- Concept launch metadata uses `noindex, nofollow` while this is an independent proposal. A canonical URL policy should be set when approved for public search exposure.
 - No structured hotel or breadcrumb data yet; add approved Hotel/LocalBusiness and event data after name/address/booking details are confirmed.
 
 ## Property facts
@@ -132,7 +131,7 @@ A 4.6 Google / 502 and 4.9 Tripadvisor / 34 figure appeared in the original buil
 | Priority | Action | Impact | Effort |
 |---|---|---:|---:|
 | 1 | Replace Booking.com handoff with the hotel's direct engine after it is provided | 5 | 2 |
-| 2 | Complete production deploy and re-measure shipped bundles/WebP weights | 5 | 2 |
+| 2 | Re-run production checks after the Booking engine, analytics or new imagery are added | 4 | 1 |
 | 3 | Confirm parking and replace the FAQ unknown with the final public answer | 4 | 1 |
 | 4 | Add Hotel/LocalBusiness, address, cuisine and breadcrumb schema after approval | 4 | 2 |
 | 5 | Add one annual/seasonal local-neighbourhood content cadence | 3 | 3 |
@@ -153,7 +152,8 @@ A 4.6 Google / 502 and 4.9 Tripadvisor / 34 figure appeared in the original buil
 - Booking.com listing supplied in project brief: https://www.booking.com/hotel/in/regenta-inn-ayra.html.
 - Hotel photos: official Ayra WordPress `/wp-content/uploads/2025/05/` source set.
 - Hotel facts and approved copy: project `README.md` plus `src/lib/site-data.ts`.
-- Lab JSON: `C:\Users\Dell\AppData\Local\Temp\opencode\ayra-home-desktop-2.json` and `ayra-home-mobile-2.json`.
+- Published concept (Render): https://ayra-the-still-centre.onrender.com — all 12 routes verified 200 on 30 December 2026.
+- Production lab JSON: `C:\Users\Dell\AppData\Local\Temp\opencode\ayra-live-desktop.json` and `ayra-live-mobile.json`; historical dev snapshots: `ayra-home-desktop-2.json` and `ayra-home-mobile-2.json`.
 
 ## Concept footer
 
