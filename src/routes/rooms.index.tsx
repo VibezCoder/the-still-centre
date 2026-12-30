@@ -1,0 +1,4 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { rooms, hotelImages, seoMeta } from "@/lib/site-data";
+export const Route=createFileRoute("/rooms/")({head:()=>({meta:seoMeta("Rooms","Executive Twin Rooms, Executive King Rooms and Suites at Ayra Boutique Hotel in Seshadripuram.").meta}),component:Rooms});
+function Rooms(){return <main><section className="inner-hero"><p>Stay at Ayra</p><h1>Room to<br/><em>settle.</em></h1><img src={hotelImages.hero} alt="Ayra lobby and reception"/></section><section className="room-grid">{rooms.map(r=><article key={r.slug}><img src={r.image} alt={r.name}/><div><h2>{r.name}</h2><p>{r.description}</p><dl><div><dt>{r.area}</dt><dd>sq ft</dd></div><div><dt>{r.guests}</dt><dd>{r.beds}</dd></div></dl><Link to="/rooms/$room" params={{room:r.slug}}>View room</Link></div></article>)}</section></main>}

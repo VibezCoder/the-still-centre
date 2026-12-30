@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiningRouteImport } from './routes/dining'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as VisitRouteImport } from './routes/visit'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
+import { Route as JournalArticleRouteImport } from './routes/journal.$article'
+import { Route as RoomsIndexRouteImport } from './routes/rooms.index'
+import { Route as RoomsRoomRouteImport } from './routes/rooms.$room'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiningRoute = DiningRouteImport.update({
+  id: '/dining',
+  path: '/dining',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitRoute = VisitRouteImport.update({
+  id: '/visit',
+  path: '/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalArticleRoute = JournalArticleRouteImport.update({
+  id: '/journal/$article',
+  path: '/journal/$article',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsIndexRoute = RoomsIndexRouteImport.update({
+  id: '/rooms/',
+  path: '/rooms/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoomRoute = RoomsRoomRouteImport.update({
+  id: '/rooms/$room',
+  path: '/rooms/$room',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dining': typeof DiningRoute
+  '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
+  '/visit': typeof VisitRoute
+  '/journal/$article': typeof JournalArticleRoute
+  '/rooms/$room': typeof RoomsRoomRoute
+  '/journal/': typeof JournalIndexRoute
+  '/rooms/': typeof RoomsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dining': typeof DiningRoute
+  '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
+  '/visit': typeof VisitRoute
+  '/journal/$article': typeof JournalArticleRoute
+  '/rooms/$room': typeof RoomsRoomRoute
+  '/journal': typeof JournalIndexRoute
+  '/rooms': typeof RoomsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dining': typeof DiningRoute
+  '/events': typeof EventsRoute
+  '/gallery': typeof GalleryRoute
+  '/visit': typeof VisitRoute
+  '/journal/$article': typeof JournalArticleRoute
+  '/rooms/$room': typeof RoomsRoomRoute
+  '/journal/': typeof JournalIndexRoute
+  '/rooms/': typeof RoomsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dining'
+    | '/events'
+    | '/gallery'
+    | '/visit'
+    | '/journal/$article'
+    | '/rooms/$room'
+    | '/journal/'
+    | '/rooms/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dining'
+    | '/events'
+    | '/gallery'
+    | '/visit'
+    | '/journal/$article'
+    | '/rooms/$room'
+    | '/journal'
+    | '/rooms'
+  id:
+    | '__root__'
+    | '/'
+    | '/dining'
+    | '/events'
+    | '/gallery'
+    | '/visit'
+    | '/journal/$article'
+    | '/rooms/$room'
+    | '/journal/'
+    | '/rooms/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DiningRoute: typeof DiningRoute
+  EventsRoute: typeof EventsRoute
+  GalleryRoute: typeof GalleryRoute
+  VisitRoute: typeof VisitRoute
+  JournalArticleRoute: typeof JournalArticleRoute
+  RoomsRoomRoute: typeof RoomsRoomRoute
+  JournalIndexRoute: typeof JournalIndexRoute
+  RoomsIndexRoute: typeof RoomsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dining': {
+      id: '/dining'
+      path: '/dining'
+      fullPath: '/dining'
+      preLoaderRoute: typeof DiningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visit': {
+      id: '/visit'
+      path: '/visit'
+      fullPath: '/visit'
+      preLoaderRoute: typeof VisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/': {
+      id: '/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/$article': {
+      id: '/journal/$article'
+      path: '/journal/$article'
+      fullPath: '/journal/$article'
+      preLoaderRoute: typeof JournalArticleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms/': {
+      id: '/rooms/'
+      path: '/rooms'
+      fullPath: '/rooms/'
+      preLoaderRoute: typeof RoomsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms/$room': {
+      id: '/rooms/$room'
+      path: '/rooms/$room'
+      fullPath: '/rooms/$room'
+      preLoaderRoute: typeof RoomsRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DiningRoute: DiningRoute,
+  EventsRoute: EventsRoute,
+  GalleryRoute: GalleryRoute,
+  VisitRoute: VisitRoute,
+  JournalArticleRoute: JournalArticleRoute,
+  RoomsRoomRoute: RoomsRoomRoute,
+  JournalIndexRoute: JournalIndexRoute,
+  RoomsIndexRoute: RoomsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

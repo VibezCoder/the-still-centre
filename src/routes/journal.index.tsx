@@ -1,0 +1,4 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { journalArticles, seoMeta } from "@/lib/site-data";
+export const Route=createFileRoute("/journal/")({head:()=>({meta:seoMeta("Journal","Stories about Seshadripuram, Bengaluru and a stay at Ayra Boutique Hotel.").meta}),component:Journal});
+function Journal(){return <main><section className="inner-hero"><p>The Ayra journal</p><h1>Notes on<br/><em>the city.</em></h1></section><section className="journal-grid">{journalArticles.map(a=><article key={a.slug}><img src={a.image} alt=""/><p>{a.date}</p><h2>{a.title}</h2><p>{a.excerpt}</p><Link to="/journal/$article" params={{article:a.slug}}>Read the story</Link></article>)}</section></main>}
