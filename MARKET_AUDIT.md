@@ -49,19 +49,19 @@ The production homepage was measured live at https://ayra-the-still-centre.onren
 | Measure | Desktop | Phone |
 |---|---:|---:|
 | Status | 200 | 200 |
-| Transfer | 349 KB | 625 KB |
-| Requests | 7 | 8 |
-| TTFB | 299 ms | 279 ms |
-| FCP | 836 ms | 848 ms |
-| DOMContentLoaded | 795 ms | 791 ms |
-| Load | 2,005 ms | 865 ms |
-| LCP | 836 ms (`H1`) | 944 ms (`DSC_1724`) |
-| CLS | 0.00002 | 0 |
-| Long-task blocking | 0 ms / 0 tasks | 0 ms / 0 tasks |
+| Transfer | 435 KB | 435 KB |
+| Requests | 10 | 10 |
+| TTFB | 272 ms | 263 ms |
+| FCP | 1,168 ms | 904 ms |
+| DOMContentLoaded | 1,085 ms | 906 ms |
+| Load | 1,228 ms | 2,016 ms |
+| LCP | 1,840 ms | 2,236 ms |
+| CLS | 0.0003 | 0.0004 |
+| Long-task blocking | 52 ms / 3 tasks | 31 ms / 2 tasks |
 | Broken images | 0 | 0 |
 | Console errors | 0 | 0 |
 
-Below-fold images are lazy-loaded; unused source images were removed. All 12 tested routes returned HTTP 200, each with exactly one H1, `noindex, nofollow`, and exactly one footer disclaimer. All tested homepage assets returned 200.
+Below-fold images are lazy-loaded (15 of 16 on the homepage); WebP assets were resized and compressed and unused source images were removed. All 12 tested routes returned HTTP 200, each with exactly one H1, `noindex, nofollow`, and exactly one footer disclaimer. All tested homepage assets returned 200. The gallery page measured 3,705 KB / 37 requests with 31 lazy-loaded photographs, 0 console errors and 0 CLS.
 
 ### SEO and technical metadata
 
@@ -104,26 +104,27 @@ A 4.6 Google / 502 and 4.9 Tripadvisor / 34 figure appeared in the original buil
 1. **City:** orient the guest through Seshadripuram, Mantri Square, Majestic and Malleshwaram.
 2. **Arrival:** reveal a calm lobby and the live Bengaluru clock.
 3. **Rest:** compare the Twin, King and Suite by size/occupancy.
-4. **Table:** show breakfast, lunch and dinner at a simple dining clock.
+4. **Table:** show breakfast, lunch and dinner through clear timings, cuisines and dining-room photos.
 5. **Gathering:** match guest count to a Boardroom, Senate II or Senate I.
 6. **Visit:** give map, call, WhatsApp, address and parking uncertainty without guessing.
 
 ## Creative direction implemented
 
-- “The still centre” lotus device.
-- Deep plum-black, warm ivory, sparing magenta, teal/walnut secondary tones.
-- Real Ayra photo set, soft petal/arched crop treatment and warm grade.
-- Numbered editorial sections.
-- Live Bengaluru clock.
-- Date-aware Booking.com booking bar.
-- Neighbourhood distance rail.
-- Expanding room cards.
-- Dining clock dial.
-- Guest-count venue recommender.
-- Real quote wall with source labels.
-- Filterable gallery.
-- Local map, phone and WhatsApp routes.
-- Giant rising footer wordmark.
+- “The still centre” lotus device and the city → arrival → rest → table → gathering → visit story.
+- Deep plum-black, warm ivory, sparing magenta, teal/walnut secondary tones with image-led inner-page backgrounds.
+- Real Ayra photo set with accurate room/dining mappings, soft petal/arched crops and warm grade.
+- Shared navigation, footer, social links and booking actions on every route; floating WhatsApp button removed.
+- Lenis smooth scrolling with shared reveal, stagger, split-line, parallax, counter and route-transition motion; reduced motion disables motion and restores native scrolling.
+- Live Bengaluru clock and date-aware Booking.com booking bar.
+- Neighbourhood distance rail and filterable neighbourhood guide.
+- Room comparison rows, room detail galleries and amenity grids.
+- Dining timings, cuisine notes and photo band.
+- Guest-count venue recommender with capacity bars.
+- Real Trip.com quote marquee with source labels.
+- Filterable gallery with keyboard-accessible lightbox.
+- Local maps, phone, email, WhatsApp and social links in the footer and contact cards.
+- Fully visible giant footer wordmark with clean explore/reservations/follow columns.
+- Five journal stories with article sidebars and related-story links.
 - 12 working routes, including room/dining/gathering/gallery/location/journal detail pages.
 
 ## Priorities
