@@ -1,8 +1,11 @@
 # Ayra Boutique Hotel — market and website audit
 
-**Audit date:** 30 December 2026  
-**Official site:** https://ayrahotel.in/  
-**Concept:** `The still centre — The city moves. Ayra stays.`  
+**Audit date:** 30 December 2026
+
+**Official site:** https://ayrahotel.in/
+
+**Concept:** `The still centre — The city moves. Ayra stays.`
+
 **Status:** Independent design proposal. Not the official website.
 
 ## Evidence label
@@ -31,9 +34,12 @@ The current official homepage is reachable, but its inner navigation is broken: 
 
 ### Guest funnel
 
-**Discovery:** search, Instagram, Booking.com and local maps.  
-**Consideration:** room category, location, restaurant and reviews.  
-**Conversion:** the official homepage's “Book Now” actions and contact page are difficult to trust because inner routes return 404.  
+**Discovery:** search, Instagram, Booking.com and local maps.
+
+**Consideration:** room category, location, restaurant and reviews.
+
+**Conversion:** the official homepage's “Book Now” actions and contact page are difficult to trust because inner routes return 404.
+
 **Follow-through:** the concept sends booking intent to the approved Booking.com listing, with dates where selected.
 
 ## Measured redesign baseline
