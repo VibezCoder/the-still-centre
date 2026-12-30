@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { galleryItems, hotelImages, seoMeta } from "@/lib/site-data";
-import { setScrollLock } from "@/lib/motion";
+import { refreshMotion, setScrollLock } from "@/lib/motion";
 import { Arrow, CtaBand, PageHero } from "@/components/site/ui";
 
 export const Route = createFileRoute("/gallery")({
@@ -22,6 +22,7 @@ function Gallery() {
 
   useEffect(() => {
     setActive(null);
+    refreshMotion();
   }, [cat]);
 
   useEffect(() => {
@@ -66,7 +67,7 @@ function Gallery() {
 
           <div className="gallery-grid" key={cat}>
             {items.map((item, index) => (
-              <figure className="gallery-figure" key={`${cat}-${item.src}`} style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}>
+              <figure className="gallery-figure" key={`${cat}-${item.src}`} data-reveal="up">
                 <button type="button" className="gallery-item" onClick={() => setActive(index)} aria-label={`Open photograph: ${item.alt}`}>
                   <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
                   <span className="gallery-item-caption">

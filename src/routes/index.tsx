@@ -265,7 +265,7 @@ function Home() {
             <div className="dining-image media-frame">
               <ParallaxImage src={hotelImages.diningHallAlt} alt="Wide view of the Ayra restaurant dining room" speed={0.11} />
             </div>
-            <div className="dining-visual-card" data-reveal="up">
+            <div className="dining-visual-card" data-reveal="up" data-delay="120">
               <span className="eyebrow">The dining room</span>
               <strong>17</strong>
               <p>intimate covers, or room for up to 45 guests for a group.</p>

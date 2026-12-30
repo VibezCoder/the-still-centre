@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { refreshMotion } from "@/lib/motion";
 import { HOTEL, getBookingHref, hotelImages, nearbyPlaces, seoMeta } from "@/lib/site-data";
 import { Arrow, CtaBand, FaqList, PageHero, SectionHead, SplitLines } from "@/components/site/ui";
 
@@ -14,6 +15,10 @@ function Visit() {
   const kinds = useMemo(() => ["All", ...Array.from(new Set(nearbyPlaces.map((place) => place.kind)))], []);
   const [kind, setKind] = useState("All");
   const places = kind === "All" ? nearbyPlaces : nearbyPlaces.filter((place) => place.kind === kind);
+
+  useEffect(() => {
+    refreshMotion();
+  }, [kind]);
 
   return (
     <main className="subpage visit-page">
@@ -142,8 +147,8 @@ function Visit() {
             ))}
           </div>
           <div className="places-grid" key={kind}>
-            {places.map((place, index) => (
-              <article className="place-card" key={`${kind}-${place.name}`} style={{ animationDelay: `${Math.min(index, 10) * 45}ms` }}>
+            {places.map((place) => (
+              <article className="place-card" key={`${kind}-${place.name}`} data-reveal="up">
                 <span className="place-kind">{place.kind}</span>
                 <h3>{place.name}</h3>
                 <strong>{place.distance}</strong>

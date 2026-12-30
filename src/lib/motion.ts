@@ -30,9 +30,20 @@ function updateScrollState() {
     const rect = item.el.getBoundingClientRect();
     if (rect.bottom < -200 || rect.top > vh + 200) continue;
     const centre = rect.top + rect.height / 2;
-    const offset = -(centre - vh / 2) * item.speed;
-    item.el.style.setProperty("--parallax-y", `${Math.max(-140, Math.min(140, offset)).toFixed(2)}px`);
+    // Keep drift within the image's overscan so no frame gap can appear.
+    const limit = Math.min(72, Math.max(12, rect.height * 0.048));
+    const offset = Math.max(-limit, Math.min(limit, -(centre - vh / 2) * item.speed));
+    item.el.style.setProperty("--parallax-y", `${offset.toFixed(2)}px`);
   }
+}
+
+function markUnveils() {
+  if (!isBrowser()) return;
+  document.querySelectorAll<HTMLElement>(".media-frame").forEach((el) => {
+    if (el.querySelector("iframe")) return;
+    if (el.closest(".home-hero-media, .page-hero-media")) return;
+    if (!el.hasAttribute("data-unveil")) el.setAttribute("data-unveil", "");
+  });
 }
 
 function setupReveals() {
@@ -40,10 +51,10 @@ function setupReveals() {
   revealObserver?.disconnect();
   revealObserver = null;
 
-  const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], [data-stagger]"));
+  const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], [data-stagger], [data-unveil]"));
   if (!targets.length) return;
 
-  if (reduced || !("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window)) {
     targets.forEach((el) => el.classList.add("is-inview"));
     return;
   }
@@ -69,7 +80,7 @@ function setupReveals() {
         }
       }
     },
-    { rootMargin: "0px 0px -9% 0px", threshold: 0.08 },
+    { rootMargin: "0px 0px -12% 0px", threshold: 0.04 },
   );
 
   targets.forEach((el) => revealObserver?.observe(el));
@@ -77,6 +88,10 @@ function setupReveals() {
 
 function setupParallax() {
   if (!isBrowser()) return;
+  if (reduced) {
+    parallaxItems = [];
+    return;
+  }
   parallaxItems = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]")).map((el) => ({
     el,
     speed: Number(el.getAttribute("data-parallax")) || 0.14,
@@ -90,17 +105,37 @@ function setupAnchors() {
   document.addEventListener("click", (event) => {
     const target = event.target as HTMLElement | null;
     const link = target?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
-    if (!link) return;
+    if (!link || link.classList.contains("skip-link")) return;
     const hash = link.getAttribute("href");
     if (!hash || hash.length < 2) return;
     const el = document.querySelector(hash);
     if (!el) return;
     event.preventDefault();
-    if (lenis && !reduced) {
-      lenis.scrollTo(el as HTMLElement, { offset: -84, duration: 1.3 });
+    if (lenis) {
+      lenis.scrollTo(el as HTMLElement, { offset: -84, duration: reduced ? 0.8 : 1.4 });
     } else {
       (el as HTMLElement).scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     }
+  });
+}
+
+function startLenis() {
+  if (!isBrowser() || lenis) return;
+  void import("lenis").then(({ default: LenisCtor }) => {
+    if (lenis) return;
+    lenis = new LenisCtor({
+      lerp: reduced ? 0.13 : 0.08,
+      duration: reduced ? 0.85 : 1.25,
+      smoothWheel: true,
+      syncTouch: false,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.4,
+      autoRaf: true,
+      anchors: false,
+      respectReducedMotion: false,
+    });
+    lenis.on("scroll", scheduleScrollUpdate);
+    updateScrollState();
   });
 }
 
@@ -108,27 +143,11 @@ export function initMotion() {
   if (!isBrowser() || initialised) return;
   initialised = true;
   reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.classList.toggle("motion-ready", !reduced);
+  markUnveils();
+  document.documentElement.classList.add("motion-ready");
   document.documentElement.classList.toggle("reduced-motion", reduced);
 
-  if (!reduced) {
-    void import("lenis").then(({ default: LenisCtor }) => {
-      if (lenis || reduced) return;
-      lenis = new LenisCtor({
-        lerp: 0.085,
-        duration: 1.25,
-        smoothWheel: true,
-        syncTouch: false,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.4,
-        autoRaf: true,
-        anchors: false,
-      });
-      lenis.on("scroll", scheduleScrollUpdate);
-      updateScrollState();
-    });
-  }
-
+  startLenis();
   setupAnchors();
   window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
   window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
@@ -136,24 +155,14 @@ export function initMotion() {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
   media.addEventListener?.("change", () => {
     reduced = media.matches;
-    document.documentElement.classList.toggle("motion-ready", !reduced);
     document.documentElement.classList.toggle("reduced-motion", reduced);
-    if (reduced) {
-      lenis?.destroy();
-      lenis = null;
-    } else if (!lenis) {
-      void import("lenis").then(({ default: LenisCtor }) => {
-        if (lenis || reduced) return;
-        lenis = new LenisCtor({ lerp: 0.085, smoothWheel: true, syncTouch: false, autoRaf: true });
-        lenis.on("scroll", scheduleScrollUpdate);
-      });
-    }
     refreshMotion();
   });
 }
 
 export function refreshMotion() {
   if (!isBrowser()) return;
+  markUnveils();
   setupReveals();
   setupParallax();
   scheduleScrollUpdate();
